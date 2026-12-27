@@ -1,38 +1,105 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090711">
 <title>VLEX PANEL</title>
 <style>
-:root{--bg:#090711;--panel:#141020;--panel2:#1b152b;--line:#302344;--purple:#9b5cff;--pink:#d16bff;--muted:#a99dbb;--text:#f7f1ff;--green:#46dfa0;--red:#ff6685}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#211238 0,#090711 52%);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
-header{display:flex;align-items:center;justify-content:space-between;padding:18px max(18px,calc((100% - 1100px)/2));border-bottom:1px solid #302344;background:#0b0813dd;position:sticky;top:0;backdrop-filter:blur(12px);z-index:2}
-.brand{font-weight:900;letter-spacing:2px;font-size:20px}.brand span{color:var(--pink)}.tag{font-size:11px;color:#d7c4f3;border:1px solid #61418b;border-radius:20px;padding:5px 9px}
-main{max-width:1100px;margin:auto;padding:24px 16px 50px}.welcome{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:8px 0 22px}.welcome h1{font-size:clamp(25px,5vw,36px);margin:0}.muted{color:var(--muted)}.demo{color:#ffd28a;font-size:12px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{background:linear-gradient(145deg,#1a1427,#100d19);border:1px solid var(--line);border-radius:17px;padding:17px;box-shadow:0 12px 35px #0003}.metric{font-size:26px;font-weight:800;margin-top:6px}.bar{height:8px;border-radius:20px;background:#30263e;overflow:hidden;margin-top:12px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--purple),var(--pink));border-radius:20px}
-.section{margin-top:22px}.section h2{font-size:18px;margin:0 0 12px}.server{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.server h3{margin:0 0 5px}.status{color:var(--green);font-size:12px}.actions{display:flex;gap:8px;flex-wrap:wrap}button{border:1px solid #65418e;background:#241738;color:#fff;padding:10px 14px;border-radius:10px;font-weight:700;cursor:pointer}button.primary{background:linear-gradient(100deg,#7938c9,#b64ed9);border:0}button.stop{border-color:#804055;color:#ff9db2}button:active{transform:scale(.98)}
-.console{background:#08070d;border:1px solid #302344;border-radius:12px;padding:14px;min-height:150px;font:13px ui-monospace,monospace;color:#d8c9ee;white-space:pre-wrap;overflow-wrap:anywhere}.note{font-size:12px;color:var(--muted);line-height:1.6;margin-top:12px}.footer{text-align:center;color:#776b88;font-size:12px;margin-top:28px}
-@media(max-width:680px){.grid{grid-template-columns:1fr}.welcome{align-items:start;flex-direction:column}header{padding:15px 16px}.server{align-items:flex-start;flex-direction:column}}
+*{box-sizing:border-box;font-family:Inter,Arial,sans-serif}
+body{margin:0;color:#fff;background:radial-gradient(circle at top,#4c1d95,#090312 55%);min-height:100vh}
+.wrap{max-width:520px;margin:auto;padding:22px 18px 100px}
+.logo{font-size:30px;font-weight:900;letter-spacing:3px}
+.logo span{color:#a78bfa}
+.sub{color:#c4b5fd;font-size:13px;margin:4px 0 20px}
+.glass{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(14px);border-radius:22px;padding:20px;margin:14px 0;box-shadow:0 20px 40px rgba(0,0,0,.35)}
+input,select{width:100%;padding:14px;margin:7px 0;border-radius:14px;border:1px solid rgba(255,255,255,.15);background:rgba(0,0,0,.35);color:#fff;outline:none}
+button{width:100%;padding:14px;margin:8px 0;border:0;border-radius:14px;background:linear-gradient(135deg,#8b5cf6,#d946ef);color:#fff;font-weight:800;cursor:pointer}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat b{font-size:26px;display:block;margin-top:6px}
+.stat small{color:#c4b5fd}
+.bar{height:9px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden;margin-top:10px}
+.fill{height:100%;background:linear-gradient(90deg,#8b5cf6,#ec4899);border-radius:99px;transition:.6s}
+.row{display:flex;gap:9px}.row button{flex:1;padding:12px 4px}
+.green{background:linear-gradient(135deg,#22c55e,#15803d)}
+.red{background:linear-gradient(135deg,#ef4444,#991b1b)}
+.gray{background:rgba(255,255,255,.14)}
+#console{background:#05020c;color:#4ade80;padding:16px;border-radius:16px;white-space:pre-line;min-height:120px;font-family:monospace;font-size:13px}
+.pill{display:inline-block;background:rgba(139,92,246,.25);color:#ddd6fe;padding:5px 11px;border-radius:99px;font-size:11px;font-weight:800}
+.server{display:flex;justify-content:space-between;align-items:center;background:rgba(0,0,0,.28);padding:14px;border-radius:16px;margin-top:10px}
+.dot{width:10px;height:10px;background:#22c55e;border-radius:50%;box-shadow:0 0 14px #22c55e}
+.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;width:calc(100% - 32px);max-width:488px;background:rgba(20,10,40,.88);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.14);border-radius:22px;display:flex;justify-content:space-around;padding:13px;font-size:12px}
+.hidden{display:none}
 </style>
 </head>
 <body>
-<header><div class="brand">VLEX <span>PANEL</span></div><div class="tag">DARK PREMIUM</div></header>
-<main>
- <div class="welcome"><div><div class="muted">Control Center</div><h1>Dashboard</h1><div class="muted">Selamat datang di VLEX PANEL</div></div><div class="demo">● MODE DEMO</div></div>
- <div class="grid">
-  <div class="card"><div class="muted">CPU Usage</div><div class="metric" id="cpu">24%</div><div class="bar"><i id="cpubar" style="width:24%"></i></div></div>
-  <div class="card"><div class="muted">Memory</div><div class="metric" id="ram">512 MB</div><div class="bar"><i style="width:42%"></i></div></div>
-  <div class="card"><div class="muted">Storage</div><div class="metric">1.2 GB</div><div class="bar"><i style="width:30%"></i></div></div>
- </div>
- <section class="section card"><div class="server"><div><h3>My Game Server</h3><div class="status" id="status">● Online (simulasi)</div><div class="muted" style="font-size:12px;margin-top:5px">Server ID: demo-vlex-001</div></div><div class="actions"><button class="primary" onclick="power('start')">Start</button><button onclick="power('restart')">Restart</button><button class="stop" onclick="power('stop')">Stop</button></div></div></section>
- <section class="section"><h2>Console</h2><div class="console" id="console">[VLEX] Dashboard demo siap.\n[VLEX] Server simulasi dimuat.\n[VLEX] Menunggu perintah...</div><p class="note">Ini adalah demo statis untuk GitHub Pages. Tombol dan angka hanya simulasi, tidak mengendalikan server Pterodactyl sungguhan. Jangan masukkan password atau API key ke halaman ini. Integrasi nyata memerlukan backend aman dan panel Pterodactyl aktif.</p></section>
- <div class="footer">VLEX PANEL • Built for mobile • Demo build</div>
-</main>
+<div class="wrap">
+<div class="logo">⚡ VLEX <span>PANEL</span></div>
+<div class="sub">Premium Server Dashboard • Mode Demo</div>
+
+<div id="login" class="glass">
+<h2>Selamat datang 👋</h2>
+<p style="color:#c4b5fd">Login untuk masuk ke dashboard</p>
+<input id="user" placeholder="Username">
+<input type="password" placeholder="Password">
+<button onclick="login()">MASUK DASHBOARD →</button>
+<small>Demo: isi bebas aja</small>
+</div>
+
+<div id="dash" class="hidden">
+<div class="glass">
+<span class="pill">● SERVER ONLINE</span>
+<h2 id="hello"></h2>
+<p style="color:#c4b5fd">Node: Singapore • Ping 12ms</p>
+<div class="row">
+<button class="green" onclick="log('Server dimulai')">▶ Start</button>
+<button class="gray" onclick="log('Server direstart')">↻ Restart</button>
+<button class="red" onclick="log('Server dihentikan')">■ Stop</button>
+</div>
+</div>
+
+<div class="grid">
+<div class="glass stat"><small>CPU USAGE</small><b id="cpu">24%</b><div class="bar"><div id="cpubar" class="fill" style="width:24%"></div></div></div>
+<div class="glass stat"><small>MEMORY</small><b>512 MB</b><div class="bar"><div class="fill" style="width:50%"></div></div></div>
+<div class="glass stat"><small>DISK</small><b>2.4 GB</b><div class="bar"><div class="fill" style="width:35%"></div></div></div>
+<div class="glass stat"><small>UPTIME</small><b>99.9%</b><div class="bar"><div class="fill" style="width:99%"></div></div></div>
+</div>
+
+<div class="glass">
+<h3>➕ Buat Server</h3>
+<input id="sname" placeholder="Nama server">
+<select id="sram"><option>1 GB</option><option>2 GB</option><option>4 GB</option><option>8 GB</option><option>Unlimited</option></select>
+<button onclick="buat()">BUAT SERVER SEKARANG</button>
+<div id="list"></div>
+</div>
+
+<div class="glass">
+<h3>💻 Console</h3>
+<div id="console"></div>
+</div>
+</div>
+</div>
+
+<div class="nav"><span>🏠<br>Home</span><span>🖥️<br>Server</span><span>➕<br>Buat</span><span>👤<br>Profil</span></div>
+
 <script>
-const log=document.getElementById('console'),statusEl=document.getElementById('status');
-function add(s){log.textContent+='\\n'+new Date().toLocaleTimeString('id-ID')+' '+s;log.scrollTop=log.scrollHeight}
-function power(action){if(action==='start'){statusEl.textContent='● Online (simulasi)';statusEl.style.color='#46dfa0';add('[DEMO] Perintah START disimulasikan.')}else if(action==='stop'){statusEl.textContent='● Offline (simulasi)';statusEl.style.color='#ff6685';add('[DEMO] Perintah STOP disimulasikan.')}else{statusEl.textContent='● Online (simulasi)';statusEl.style.color='#46dfa0';add('[DEMO] Perintah RESTART disimulasikan.')}}
+function log(t){document.getElementById('console').textContent+='[VLEX] '+t+'\n'}
+function login(){
+ let u=document.getElementById('user').value||'User';
+ loginEl=document.getElementById('login');loginEl.classList.add('hidden');
+ document.getElementById('dash').classList.remove('hidden');
+ document.getElementById('hello').textContent='Halo, '+u+' 👋';
+ log('Dashboard modern siap.');log('Server simulasi berjalan.');
+}
+function buat(){
+ let n=document.getElementById('sname').value,r=document.getElementById('sram').value;
+ if(!n)return alert('Isi nama server dulu');
+ document.getElementById('list').innerHTML+='<div class="server"><div><b>'+n+'</b><br><small>RAM '+r+'</small></div><div class="dot"></div></div>';
+ log('Server '+n+' berhasil dibuat ('+r+')');
+}
+setInterval(()=>{
+ let v=Math.floor(15+Math.random()*55);
+ let c=document.getElementById('cpu');if(c){c.textContent=v+'%';document.getElementById('cpubar').style.width=v+'%'}
+},1800);
 </script>
-</body></html>
+</body>
+</html>
